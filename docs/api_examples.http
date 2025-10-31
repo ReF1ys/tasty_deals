@@ -1,0 +1,27 @@
+### Presign upload
+GET https://{{api_domain}}/api/v1/presign-upload?filename=test.png&contentType=image/png
+
+### Post insight (anonymous)
+POST https://{{api_domain}}/api/v1/insights
+Content-Type: application/json
+X-SmartCaptcha-Token: {{smartcaptcha_token}}
+
+{
+  "category": "process",
+  "text": "I think we should improve code review schedules.",
+  "sentiment": 1,
+  "image_path": null,
+  "client_key": "optional-client-fingerprint"
+}
+
+### HR: list insights
+GET https://{{api_domain}}/api/v1/insights?from=2025-10-01&to=2025-10-31&category=process&limit=50&offset=0
+Authorization: Bearer {{hr_token}}
+
+### HR: daily summary
+GET https://{{api_domain}}/api/v1/insights/summary?date=2025-10-30
+Authorization: Bearer {{hr_token}}
+
+### HR: get by id
+GET https://{{api_domain}}/api/v1/insights/{{id}}
+Authorization: Bearer {{hr_token}}

@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install linters
+        run: |
+          pip install black==24.8.0 isort==5.13.2 flake8==7.1.1
+      - name: Lint API
+        run: |
+          black --check functions/api
+          isort --check-only functions/api
+          flake8 functions/api
+      - name: Lint Worker
+        run: |
+          black --check functions/worker
+          isort --check-only functions/worker
+          flake8 functions/worker
+
+  terraform:
+    runs-on: ubuntu-latest
+    needs: build
+    env:
+      TF_IN_AUTOMATION: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.7.5
+      - name: Terraform Init
+        working-directory: infra/terraform
+        run: terraform init -input=false
+      - name: Terraform Validate
+        working-directory: infra/terraform
+        run: terraform validate
+      - name: Terraform Plan
+        if: github.event_name == 'pull_request'
+        working-directory: infra/terraform
+        run: terraform plan -input=false -no-color
+      # To apply, create a separate workflow with required secrets and approvals

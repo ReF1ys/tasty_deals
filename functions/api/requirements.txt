@@ -1,0 +1,9 @@
+boto3==1.35.45
+psycopg2-binary==2.9.9
+pydantic==2.9.2
+requests==2.32.3
+redis==5.0.8
+confluent-kafka==2.6.0
+python-jose[cryptography]==3.3.0
+fastapi==0.115.3
+uvicorn==0.32.0

@@ -1,0 +1,45 @@
+cloud_id   = "<yc cloud id>"
+folder_id  = "<yc folder id>"
+default_zone = "ru-central1-a"
+
+network_id = "<existing vpc network id>"
+subnet_id  = "<existing subnet id>"
+
+s3_bucket_name = "insights-images-<suffix>"
+
+# Frontend static website bucket
+create_web_bucket = true
+web_bucket_name   = "insights-web-<suffix>"
+
+# Container images from YC Container Registry
+api_image    = "cr.yandex/<registry_id>/insights-api:latest"
+worker_image = "cr.yandex/<registry_id>/insights-worker:latest"
+
+pg_password = "<strong-password>"
+
+# REQUIRED: set a strong Redis password (16+ chars)
+redis_password = "<strong-redis-password>"
+
+# If you already have a Managed Kafka cluster, set brokers and cluster id
+kafka_brokers   = ["<broker1:9091>", "<broker2:9091>"]
+kafka_cluster_id = "<kafka-cluster-id>"
+kafka_username  = "<sasl-username>"
+kafka_password  = "<sasl-password>"
+
+redis_memory_size = 2
+
+ch_disk_size            = 20
+ch_resource_preset_id   = "b2.medium"
+
+# OIDC and SmartCaptcha
+oidc_issuer   = "https://<issuer>"
+oidc_audience = "<aud>"
+oidc_jwks_url = "https://<issuer>/.well-known/jwks.json"
+smartcaptcha_secret = "<smartcaptcha-secret>"
+smartcaptcha_sitekey = "<smartcaptcha-sitekey>"
+
+# HR local auth (demo)
+hr_local_auth_enabled = true
+hr_username           = "hr"
+hr_password           = "<strong-demo-password>"
+hr_jwt_secret         = "<strong-hs256-secret>"

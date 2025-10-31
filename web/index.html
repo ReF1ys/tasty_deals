@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Анонимные инсайты — демо</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Платформа анонимных инсайтов — демо</h1>
+    <section class="card">
+      <h2>Настройки</h2>
+      <label>API Domain
+        <input id="apiDomain" placeholder="dXXXX.apigw.yandexcloud.net" />
+      </label>
+      <div class="help">Поле заполнится автоматически. Оставьте пустым — будет использован текущий домен.</div>
+      <div class="row" style="margin-top:8px">
+        <button id="btnOpenHrModal" type="button" title="Войти в панель HR">Войти как HR</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Загрузка файла</h2>
+      <label>Выбери файл
+        <input id="fileInput" type="file" accept="image/*" />
+      </label>
+      <div class="row">
+        <button id="btnUploadApi">Загрузить через API (рекомендуется)</button>
+      </div>
+      <pre id="presignOut" class="out"></pre>
+      <div class="help">Загрузка через браузер может потребовать CORS-политику на бакете. Мы подписываем Content-Type — он должен совпасть при PUT.</div>
+      <details style="margin-top:10px">
+        <summary>Альтернативно: presigned URL + загрузка напрямую в Object Storage</summary>
+        <div class="row" style="margin-top:8px">
+          <button id="btnPresign">1. Получить presigned URL</button>
+          <button id="btnUpload" disabled>2. Загрузить файл на Object Storage</button>
+        </div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>2) Отправить инсайт</h2>
+      <div class="row">
+        <label style="flex:1">Категория
+          <select id="category">
+            <option value="Менеджмент">Менеджмент</option>
+            <option value="Инструменты">Инструменты</option>
+            <option value="Процессы">Процессы</option>
+            <option value="Инфраструктура">Инфраструктура</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </label>
+        <label style="width:180px">Тональность (-2..+2)
+          <input id="sentiment" type="number" min="-2" max="2" value="0" />
+        </label>
+      </div>
+      <label>Текст
+        <textarea id="text" rows="4" placeholder="Ваш анонимный инсайт..."></textarea>
+      </label>
+      <label>Путь к изображению (object_key из шага 1)
+        <input id="imagePath" placeholder="uploads/123456_test.jpg" />
+      </label>
+      <div class="row" style="align-items:flex-start">
+        <div style="flex:1">
+          <label>Я не робот (SmartCaptcha)
+            <div id="captcha-container" style="min-height:80px"></div>
+          </label>
+          <label>Токен (резервный)
+            <input id="captcha" placeholder="если виджет не загрузился" />
+          </label>
+        </div>
+        <div class="help" style="max-width:320px">Виджет SmartCaptcha получает sitekey с /api/v1/public-config. Если виджет не загрузился — можно вручную вставить токен.</div>
+      </div>
+      <button id="btnInsight">Отправить инсайт</button>
+      <pre id="insightOut" class="out"></pre>
+      <div id="ok" class="success">Ваш инсайт принят. Спасибо!</div>
+      <div id="err" class="error"></div>
+      <div class="help">Если SmartCaptcha включена и токен не задан — сервер вернёт 403 captcha_failed.</div>
+    </section>
+  </main>
+  <!-- HR login modal -->
+  <div id="hrModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="hrModalTitle">
+      <div class="modal-header">
+        <h3 id="hrModalTitle" style="margin:0">Вход для HR</h3>
+        <button class="modal-close" id="hrModalClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div>
+        <div class="row">
+          <label style="flex:1">Логин
+            <input id="hrLoginUser" value="hr" />
+          </label>
+          <label style="flex:1">Пароль
+            <input id="hrLoginPass" type="password" value="HrDemo-2025!7eLx" />
+          </label>
+        </div>
+        <div class="cred-hint">Тестовые данные для входа: логин <b>hr</b>, пароль <b>HrDemo-2025!7eLx</b>.</div>
+        <div class="row" style="margin-top:10px">
+          <button id="btnHrLogin">Войти</button>
+          <div class="help">После входа вы попадёте в панель HR. Токен сохранится локально.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://smartcaptcha.yandexcloud.net/captcha.js" defer></script>
+  <script src="app.js"></script>
+</body>
+</html>

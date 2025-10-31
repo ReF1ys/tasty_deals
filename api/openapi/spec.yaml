@@ -1,0 +1,186 @@
+openapi: 3.0.0
+info:
+  title: Anonymous Insights API
+  version: 1.0.0
+  description: API Gateway for Anonymous Insights platform
+servers:
+  - url: https://{host}
+    variables:
+      host:
+        default: api.example.com
+paths:
+  /:
+    get:
+      summary: Serve frontend index
+      responses:
+        '200': { description: OK }
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: ${api_container_id}
+        service_account_id: ${invoker_sa_id}
+  /index.html:
+    get:
+      summary: Serve index.html
+      responses:
+        '200': { description: OK }
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: ${api_container_id}
+        service_account_id: ${invoker_sa_id}
+  /hr.html:
+    get:
+      summary: Serve hr.html
+      responses:
+        '200': { description: OK }
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: ${api_container_id}
+        service_account_id: ${invoker_sa_id}
+  /app.js:
+    get:
+      summary: Serve app.js
+      responses:
+        '200': { description: OK }
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: ${api_container_id}
+        service_account_id: ${invoker_sa_id}
+  /hr.js:
+    get:
+      summary: Serve hr.js
+      responses:
+        '200': { description: OK }
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: ${api_container_id}
+        service_account_id: ${invoker_sa_id}
+  /styles.css:
+    get:
+      summary: Serve styles.css
+      responses:
+        '200': { description: OK }
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: ${api_container_id}
+        service_account_id: ${invoker_sa_id}
+  /api/v1/public-config:
+    get:
+      summary: Public config (captcha)
+      responses:
+        '200': { description: OK }
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: ${api_container_id}
+        service_account_id: ${invoker_sa_id}
+  /api/v1/presign-upload:
+    get:
+      summary: Get presigned URL for Object Storage upload
+      parameters:
+        - name: filename
+          in: query
+          required: true
+          schema: { type: string }
+        - name: contentType
+          in: query
+          required: false
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: ${api_container_id}
+        service_account_id: ${invoker_sa_id}
+  /api/v1/insights:
+    post:
+      summary: Submit an anonymous insight
+      responses:
+        '201': { description: Accepted }
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: ${api_container_id}
+        service_account_id: ${invoker_sa_id}
+    x-codegen-request-body-name: InsightIn
+    get:
+      summary: List insights (HR only)
+      parameters:
+        - name: from
+          in: query
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          schema: { type: string, format: date }
+        - name: category
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 50 }
+        - name: offset
+          in: query
+          schema: { type: integer, default: 0 }
+      responses:
+        '200': { description: OK }
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: ${api_container_id}
+        service_account_id: ${invoker_sa_id}
+  /api/v1/login:
+    post:
+      summary: HR login (demo local auth)
+      responses:
+        '200': { description: OK }
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: ${api_container_id}
+        service_account_id: ${invoker_sa_id}
+  /api/v1/insights/summary:
+    get:
+      summary: Get daily summary (HR only)
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200': { description: OK }
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: ${api_container_id}
+        service_account_id: ${invoker_sa_id}
+  /api/v1/insights/{id}:
+    get:
+      summary: Get insight by ID (HR only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+        '404': { description: Not Found }
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: ${api_container_id}
+        service_account_id: ${invoker_sa_id}
+  /api/v1/admin/seed:
+    post:
+      summary: Create demo data (HR)
+      parameters:
+        - name: count
+          in: query
+          schema: { type: integer, default: 100 }
+        - name: days
+          in: query
+          schema: { type: integer, default: 7 }
+      responses:
+        '200': { description: OK }
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: ${api_container_id}
+        service_account_id: ${invoker_sa_id}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

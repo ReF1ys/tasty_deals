@@ -1,0 +1,14 @@
+# Terraform CLI configuration for using a local mirror for the Yandex provider on Windows
+# Adjust the path if your Windows username or AppData path differs.
+
+provider_installation {
+  filesystem_mirror {
+    # Absolute path to the local plugins mirror (use forward slashes)
+    path    = "C:/Users/Arisi/AppData/Roaming/terraform.d/plugins"
+    include = ["yandex-cloud/yandex"]
+  }
+  # Disallow direct network fetches for this provider
+  direct {
+    exclude = ["yandex-cloud/yandex"]
+  }
+}

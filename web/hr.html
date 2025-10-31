@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HR панель — инсайты</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>HR панель</h1>
+    <section class="card">
+      <details>
+        <summary><strong>Настройки</strong> (раскрыть при необходимости)</summary>
+        <div style="margin-top:10px">
+          <label>API Domain
+            <input id="apiDomain" placeholder="dXXXX.apigw.yandexcloud.net" />
+          </label>
+          <label>Bearer токен (OIDC или локальный)
+            <textarea id="token" rows="3" placeholder="после входа подставится автоматически; можно вставить свой JWT"></textarea>
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Дашборд (за сегодня)</h2>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="badge">Всего инсайтов</div>
+          <div id="statTotal" style="font-size:24px;margin-top:6px">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="badge">Средняя тональность</div>
+          <div id="statAvg" style="font-size:24px;margin-top:6px">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="badge">Популярные категории</div>
+          <div id="cats"></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="btnToday">Обновить за сегодня</button>
+        <button id="btnWeek">Показать все инсайты за неделю</button>
+        <button id="btnSeed" title="Добавить демонстрационные данные">Добавить демо-данные (100)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Список инсайтов</h2>
+      <div class="row">
+        <label>From <input id="from" type="date" /></label>
+        <label>To <input id="to" type="date" /></label>
+        <label>Category <input id="category" placeholder="optional" /></label>
+        <label>Limit <input id="limit" type="number" value="20" /></label>
+        <label>Offset <input id="offset" type="number" value="0" /></label>
+      </div>
+      <button id="btnList">Получить список</button>
+      <div style="overflow:auto">
+        <table style="width:100%;border-collapse:collapse;margin-top:10px">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding:6px;border-bottom:1px solid #1f2a44">Время</th>
+              <th style="text-align:left;padding:6px;border-bottom:1px solid #1f2a44">Категория</th>
+              <th style="text-align:left;padding:6px;border-bottom:1px solid #1f2a44">Тональность</th>
+              <th style="text-align:left;padding:6px;border-bottom:1px solid #1f2a44">Текст</th>
+              <th style="text-align:left;padding:6px;border-bottom:1px solid #1f2a44">Изобр.</th>
+            </tr>
+          </thead>
+          <tbody id="listTableBody"></tbody>
+        </table>
+      </div>
+      <pre id="listOut" class="out" style="display:none"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Дневная сводка</h2>
+      <label>Дата <input id="sumDate" type="date" /></label>
+      <button id="btnSummary">Получить сводку</button>
+      <pre id="sumOut" class="out"></pre>
+    </section>
+  </main>
+  <!-- Modal: HR login -->
+  <div id="hrModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="hrModalTitle">
+      <div class="modal-header">
+        <h3 id="hrModalTitle" style="margin:0">Вход для HR</h3>
+        <button class="modal-close" id="hrModalClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div>
+        <div class="row">
+          <label style="flex:1">Логин
+            <input id="loginUser" value="hr" />
+          </label>
+          <label style="flex:1">Пароль
+            <input id="loginPass" type="password" value="HrDemo-2025!7eLx" />
+          </label>
+        </div>
+        <div class="cred-hint">Тестовые данные для входа: логин <b>hr</b>, пароль <b>HrDemo-2025!7eLx</b>.</div>
+        <div class="row" style="margin-top:10px">
+          <button id="btnLogin">Войти</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="hr.js"></script>
+</body>
+</html>
